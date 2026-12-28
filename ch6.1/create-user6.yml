@@ -1,0 +1,12 @@
+---
+- hosts: db
+  tasks:
+  - name: Create User {{ user }}
+    ansible.builtin.user:
+      name: "{{ user }}"
+      state: present    # present: 생성, absent: 삭제
+    register: result
+
+  - name: Print Result
+    ansible.builtin.debug:
+      var: result   # msg: "문자열", var: 변수명
