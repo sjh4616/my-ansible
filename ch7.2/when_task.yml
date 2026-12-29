@@ -1,0 +1,13 @@
+---
+- hosts: localhost
+  vars:
+    run_my_task: false
+
+  tasks:
+    # - name: echo message
+    #   ansible.builtin.shell: "echo test"
+    #   when: run_my_task
+    - name: echo message
+      ansible.builtin.debug:
+        msg: "test"
+      when: run_my_task

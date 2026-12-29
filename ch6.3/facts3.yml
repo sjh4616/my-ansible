@@ -1,0 +1,14 @@
+---
+
+- hosts: db
+  gather_facts: no # facts 수집 안함.
+
+  tasks:
+  - name: Manually gatehr facts
+    ansible.builtin.setup: # 수동으로 facts 수집
+
+  - name: Print all facts
+    ansible.builtin.debug:
+      msg: >
+        The default IPv4 address of {{ ansible_facts.fqdn }}
+        is {{ ansible_facts.default_ipv4.address }}
